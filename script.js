@@ -1,0 +1,245 @@
+const counter= document.getElementById("counter");
+const remained= document.getElementById("remainingCount");
+const inputBox= document.getElementById("taskInput");
+const addBtn= document.getElementById("addBtn");
+const taskList= document.getElementById("taskList");
+const clearBtn= document.getElementById("clearBtn");
+const allDoneMsg= document.getElementById("allDoneMsg");
+const errorMsg= document.getElementById("errorMsg");
+
+addBtn.addEventListener("click", addTask);
+
+let tasks=[]
+
+function addTask() {
+    let taskText= inputBox.value.trim();
+    if (taskText === "") {
+        errorMsg.textContent = "Please type a task first.";
+        return;
+    }
+    let taskNames=[];
+     
+    for (let i = 0; i < tasks.length; i++) {
+        taskNames.push(tasks[i].text.toLowerCase());
+    }
+
+    if (taskNames.includes(taskText.toLowerCase())) {
+        errorMsg.textContent = "This task already exists!";
+        return;
+    }
+    errorMsg.textContent = "";
+    tasks.push({
+        text: taskText,
+        done: false
+    });
+    inputBox.value="";
+    showTasks();
+}
+
+function showTasks() {
+    taskList.innerHTML = "";
+    for (let i=0; i<tasks.length;i++){
+        let li = document.createElement("li")
+        li.className = "task-item";
+        if (tasks[i].done) {
+            li.classList.add("done");
+        }
+        let span = document.createElement("span");
+        span.className = "task-text";
+        span.textContent = tasks[i].text;
+        let doneBtn = document.createElement("button");
+        doneBtn.className = "done-btn";
+        if(tasks[i].done){
+            doneBtn.textContent="Undo";
+        }else {
+            doneBtn.textContent = "Done";
+        }
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.className= "delete-btn";
+        deleteBtn.textContent ="Delete";
+
+        doneBtn.addEventListener("click",function(){
+            tasks[i].done = !tasks[i].done;
+            li.classList.toggle("done");
+            showTasks();
+
+        });
+        deleteBtn.addEventListener("click",function(){
+            tasks.splice(i, 1);
+            showTasks();
+        });
+        li.appendChild(span);
+        li.appendChild(doneBtn);
+        li.appendChild(deleteBtn);
+
+        taskList.appendChild(li);
+           
+    };
+    updateCounter();
+}
+
+ function updateCounter() {
+    let remaining = tasks.filter(function(task) {
+        return task.done == false;}).length;
+
+    let completed = tasks.filter(function(task){
+        return task.done == true;}).length;
+
+    counter.innerHTML ="Tasks remaining: <span>" + remaining + "</span><br>" +
+    completed + " of " + tasks.length + " tasks completed";
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
