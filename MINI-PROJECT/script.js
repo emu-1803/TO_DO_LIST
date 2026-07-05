@@ -10,6 +10,11 @@ const errorMsg= document.getElementById("errorMsg");
 addBtn.addEventListener("click", addTask);
 
 let tasks=[]
+let savedTasks = localStorage.getItem("tasks");
+
+if (savedTasks) {
+    tasks = JSON.parse(savedTasks);
+}
 
 function addTask() {
     let taskText= inputBox.value.trim();
@@ -32,6 +37,7 @@ function addTask() {
         text: taskText,
         done: false
     });
+    localStorage.setItem("tasks", JSON.stringify(tasks));
     inputBox.value="";
     showTasks();
 }
@@ -79,7 +85,7 @@ function showTasks() {
     updateCounter();
 }
 
- function updateCounter() {
+function updateCounter() {
     let remaining = tasks.filter(function(task) {
         return task.done == false;}).length;
 
@@ -88,10 +94,32 @@ function showTasks() {
 
     counter.innerHTML ="Tasks remaining: <span>" + remaining + "</span><br>" +
     completed + " of " + tasks.length + " tasks completed";
-
+    if (tasks.length > 0 && remaining == 0) {
+        counter.textContent = "🎉 All tasks done! Great job!";
+        counter.classList.add("all-done-msg");
+        counter.classList.add("visible");
+    }
 
 }
+clearBtn.addEventListener("click", function () {
+    tasks = [];
+    showTasks();
 
+});
+let colors = document.querySelectorAll(".color-circle");
+
+colors.forEach(function(circle){
+
+    circle.addEventListener("click", function(){
+
+        document.body.style.backgroundColor = circle.dataset.color;
+        for(let i = 0; i < colors.length; i++){ 
+            colors[i].classList.remove("active"); 
+        }
+    circle.classList.add("active");
+    });
+});
+showTasks();
 
 
 
